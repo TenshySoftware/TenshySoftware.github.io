@@ -1,0 +1,403 @@
+/* Tenshy Software — landing page */
+
+:root{
+  /* --bg matches the lockup's own black backdrop (sampled #070709 at its corners),
+     so the hero artwork blends instead of showing as a rectangle on the page. */
+  --bg:        #070709;
+  --bg-alt:    #0c0d10;
+  --surface:   #121317;
+  --line:      #23262b;
+  --text:      #f0f1f2;
+  --muted:     #9aa0a6;
+  --accent:    #1190ff;
+  --accent-dim:#0b6fd1;
+  --max:       1120px;
+  --radius:    14px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{ max-width:100%; display:block; }
+
+a{ color:inherit; }
+
+.skip{
+  position:absolute; left:-9999px; top:0;
+  background:var(--accent); color:#fff; padding:.6rem 1rem; z-index:100;
+}
+.skip:focus{ left:0; }
+
+.wrap{ width:100%; max-width:var(--max); margin-inline:auto; padding-inline:24px; }
+.wrap-narrow{ max-width:760px; }
+.center{ text-align:center; }
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+  padding:14px 24px;
+  background:rgba(10,10,11,.82);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-brand{
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none;
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700; font-size:1.2rem; letter-spacing:.02em;
+  white-space:nowrap;
+}
+.nav-brand em{ color:var(--accent); font-style:normal; }
+/* Crops the lockup down to the fox and its moon — the wordmark is illegible this
+   small, and the nav spells it out in text anyway. In the 1672x941 source the pair
+   sits at 28.1-68.1% across and 14.6-61.5% down; the window below stops short of
+   66.3%, where the lockup's own wordmark begins. */
+.nav-mark{
+  position:relative; flex:none;
+  width:40px; height:26px;
+  overflow:hidden;
+}
+.nav-mark img{
+  position:absolute; top:0; left:0;
+  width:90px; height:50.6px; max-width:none;
+  transform:translate(-23px,-6px);
+}
+
+.nav-links{ display:flex; align-items:center; gap:8px; }
+.nav-links a{
+  text-decoration:none; color:var(--muted);
+  font-size:.95rem; font-weight:500;
+  padding:8px 12px; border-radius:8px;
+  transition:color .18s ease, background .18s ease;
+}
+.nav-links a:hover{ color:var(--text); background:var(--surface); }
+.nav-cta{
+  color:#fff !important;
+  background:var(--accent);
+  font-weight:600;
+}
+.nav-cta:hover{ background:var(--accent-dim) !important; }
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative; overflow:hidden;
+  padding:clamp(64px,11vw,128px) 24px clamp(72px,12vw,136px);
+  text-align:center;
+  border-bottom:1px solid var(--line);
+}
+.hero-glow{
+  position:absolute; inset:auto 50% auto 50%;
+  top:-180px; width:900px; height:900px;
+  transform:translateX(-50%);
+  background:radial-gradient(circle, rgba(17,144,255,.17) 0%, rgba(17,144,255,0) 62%);
+  pointer-events:none;
+}
+.hero-inner{ position:relative; max-width:820px; margin-inline:auto; }
+
+/* The lockup is a wide 16:9 scene with the wordmark built in, so it runs full width
+   rather than sitting in a badge the way the old square mark did.
+   It is a raster on an opaque backdrop, and the hero glow lights the page behind it,
+   which framed it in a visible rectangle. `screen` composites only what is brighter
+   than black — but the backdrop is #070709 rather than true black, so on its own it
+   lifts to a pale rectangle instead. The contrast lift pulls those few levels down to
+   zero first (0.027 falls below 0 at this pivot) while white and the moon's blue clamp
+   high, so what is left to composite is the art alone. */
+.hero-logo{
+  width:clamp(300px,58vw,560px);
+  margin:0 auto clamp(14px,3vw,26px);
+  filter:contrast(1.15);
+  mix-blend-mode:screen;
+}
+
+.hero-title{
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:clamp(2.1rem,6.2vw,3.9rem);
+  line-height:1.08;
+  letter-spacing:-.01em;
+  margin:0 0 20px;
+}
+.accent{ color:var(--accent); }
+
+.hero-sub{
+  color:var(--muted);
+  font-size:clamp(1.02rem,2.2vw,1.17rem);
+  max-width:600px; margin:0 auto 34px;
+}
+
+.hero-actions{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-block; text-decoration:none;
+  font-weight:600; font-size:1rem;
+  padding:13px 26px; border-radius:10px;
+  border:1px solid transparent;
+  transition:transform .15s ease, background .18s ease, border-color .18s ease;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn-primary{ background:var(--accent); color:#fff; }
+.btn-primary:hover{ background:var(--accent-dim); }
+.btn-ghost{ border-color:var(--line); color:var(--text); }
+.btn-ghost:hover{ border-color:var(--accent); }
+.btn-lg{ font-size:1.06rem; padding:15px 32px; }
+
+/* ---------- SECTIONS ---------- */
+.section{ padding:clamp(60px,9vw,104px) 0; scroll-margin-top:70px; }
+.section-alt{ background:var(--bg-alt); border-block:1px solid var(--line); }
+
+.eyebrow{
+  font-family:'Rajdhani',sans-serif;
+  text-transform:uppercase; letter-spacing:.16em;
+  font-size:.82rem; font-weight:600;
+  color:var(--accent);
+  margin:0 0 10px;
+}
+.h2{
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:clamp(1.85rem,4.6vw,2.7rem);
+  line-height:1.15;
+  margin:0 0 18px;
+}
+.lede{
+  color:var(--muted);
+  max-width:660px;
+  margin:0 0 18px;
+}
+.center .lede{ margin-inline:auto; }
+
+/* ---------- TRACK RECORD ---------- */
+/* Heading and claim on the left, the evidence for it on the right. Single column
+   until there is room for two, so the bullets never squeeze into a gutter. */
+.track{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+  padding-top:clamp(28px,4vw,40px);
+  margin-top:clamp(28px,4vw,40px);
+  border-top:1px solid var(--line);
+}
+.track-head h3{
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:1.45rem;
+  margin:0 0 8px;
+}
+.track-lead{ color:var(--muted); margin:0; font-size:.97rem; }
+.track ul{ margin:0; padding-left:20px; color:var(--muted); }
+.track li{ margin-bottom:11px; font-size:.97rem; }
+.track li:last-child{ margin-bottom:0; }
+.track li::marker{ color:var(--accent); }
+
+@media (min-width:880px){
+  .track{ grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:48px; }
+}
+
+/* The callout sits between tracks here rather than inside prose, so it needs the
+   outer spacing the .doc version gets from surrounding paragraphs. */
+.callout-wide{ margin:clamp(28px,4vw,40px) 0 0; }
+
+/* ---------- SUBPAGE HEADER ---------- */
+/* A page with no hero still needs air under the sticky nav, but not a hero's worth. */
+.page-head{ padding-bottom:clamp(28px,4vw,44px); }
+.page-head .h2{ margin-bottom:14px; }
+
+/* ---------- GAME ENTRIES ---------- */
+/* Two titles share one section, so each gets its own heading and a rule above it
+   rather than its own band — alternating backgrounds would have put Services on
+   the wrong side of the page's light/dark rhythm. */
+.game{ scroll-margin-top:70px; }
+.game + .game{
+  margin-top:clamp(48px,7vw,80px);
+  padding-top:clamp(40px,6vw,64px);
+  border-top:1px solid var(--line);
+}
+.game .h2{ margin-bottom:14px; }
+
+/* ---------- CARDS ---------- */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+  margin-top:40px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px 22px;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.card:hover{ border-color:var(--accent); transform:translateY(-3px); }
+.card h3{
+  font-family:'Rajdhani',sans-serif;
+  font-size:1.25rem; font-weight:700;
+  margin:0 0 8px;
+}
+.card p{ margin:0; color:var(--muted); font-size:.95rem; }
+
+/* ---------- STATUS ---------- */
+.status-row{
+  display:flex; flex-wrap:wrap; align-items:center; gap:14px;
+  margin-top:36px;
+  padding:18px 22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  border-radius:var(--radius);
+}
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'Rajdhani',sans-serif; font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.8rem;
+  white-space:nowrap;
+}
+.dot{
+  width:9px; height:9px; border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 0 rgba(17,144,255,.6);
+  animation:pulse 2.4s infinite;
+}
+@keyframes pulse{
+  70%{ box-shadow:0 0 0 10px rgba(17,144,255,0); }
+  100%{ box-shadow:0 0 0 0 rgba(17,144,255,0); }
+}
+.status-note{ margin:0; color:var(--muted); font-size:.95rem; }
+
+/* ---------- SERVICES ---------- */
+.services{
+  list-style:none; margin:40px 0 0; padding:0;
+  display:grid;
+  /* 420px forces 2 up on desktop, so four items land as a balanced 2x2 rather
+     than 3 + an orphan. min() keeps that floor from outgrowing a narrow phone,
+     where a bare 420px track is wider than the screen and scrolls the page sideways. */
+  grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));
+  gap:28px 36px;
+}
+.services li{
+  padding-left:18px;
+  border-left:2px solid var(--line);
+  transition:border-color .2s ease;
+}
+.services li:hover{ border-left-color:var(--accent); }
+.services h3{
+  font-family:'Rajdhani',sans-serif;
+  font-size:1.3rem; font-weight:700;
+  margin:0 0 6px;
+}
+.services p{ margin:0; color:var(--muted); font-size:.96rem; }
+
+/* ---------- LONG-FORM DOCUMENT (privacy policy) ---------- */
+.doc{ padding-top:clamp(44px,7vw,72px); }
+
+.doc-meta{
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.8;
+  margin:0 0 28px;
+  padding-bottom:24px;
+  border-bottom:1px solid var(--line);
+}
+.doc-meta code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.88em;
+  color:var(--text);
+  background:var(--surface);
+  padding:2px 6px;
+  border-radius:5px;
+}
+
+.doc h2{
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:1.55rem;
+  line-height:1.25;
+  margin:44px 0 12px;
+}
+.doc h3{
+  font-family:'Rajdhani',sans-serif;
+  font-weight:600;
+  font-size:1.2rem;
+  margin:30px 0 10px;
+  color:var(--text);
+}
+.doc p{ color:var(--muted); margin:0 0 15px; }
+.doc strong{ color:var(--text); font-weight:600; }
+
+.doc ul{
+  color:var(--muted);
+  margin:0 0 18px;
+  padding-left:20px;
+}
+.doc li{ margin-bottom:9px; }
+.doc li::marker{ color:var(--accent); }
+
+.doc a{
+  color:var(--text);
+  text-decoration:underline;
+  text-decoration-color:var(--accent);
+  text-underline-offset:3px;
+}
+.doc a:hover{ color:var(--accent); }
+
+/* Pulls the summary out of the prose without inventing a second accent colour. */
+.callout{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  border-radius:var(--radius);
+  padding:20px 22px;
+  margin:26px 0 8px;
+}
+.callout p{ margin:0; }
+
+/* ---------- FOOTER ---------- */
+.footer{
+  padding:32px 0;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+}
+.footer-inner{
+  display:flex; flex-wrap:wrap; align-items:center;
+  justify-content:space-between; gap:16px;
+}
+.footer-copy{ margin:0; color:var(--muted); font-size:.88rem; }
+
+.footer-links{ display:flex; gap:18px; }
+.footer-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.9rem;
+  transition:color .18s ease;
+}
+.footer-links a:hover,
+.footer-links a[aria-current="page"]{ color:var(--text); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:640px){
+  .nav{ padding:12px 16px; }
+  .nav-links a{ padding:7px 9px; font-size:.9rem; }
+  .nav-links a:not(.nav-cta){ display:none; }
+  .wrap{ padding-inline:16px; }
+  .hero{ padding-inline:16px; }
+  .footer-inner{ justify-content:center; text-align:center; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation:none !important; transition:none !important; }
+  .btn:hover,.card:hover{ transform:none; }
+}

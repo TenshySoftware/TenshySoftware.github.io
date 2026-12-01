@@ -1,0 +1,33 @@
+# Nothing here is ever meant to be public: this repo is served as a GitHub Page,
+# and its history is public and permanent.
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Local notes, drafts and scratch work
+notes/
+scratch/
+draft*/
+*.local
+*.local.*
+
+# Tooling state (local to one machine)
+.claude/settings.local.json
+.vscode/
+.idea/
+*.swp
+*~
+
+# Build output, if tooling is ever added
+node_modules/
+dist/
+.cache/
+
+# OS cruft
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
