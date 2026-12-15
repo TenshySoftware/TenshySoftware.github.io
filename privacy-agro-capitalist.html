@@ -44,7 +44,7 @@
       <p class="doc-meta">
         Applies to the mobile game <strong>Agro Capitalist</strong> (package
         <code>com.tenshyn.agrocapitalist</code>) and to this website.<br>
-        Last updated: <time datetime="2026-12-03">3 December 2026</time>
+        Last updated: <time datetime="2026-12-15">15 December 2026</time>
       </p>
 
       <p class="lede">
@@ -55,10 +55,10 @@
       <div class="callout">
         <p>
           <strong>The short version.</strong> Agro Capitalist has no accounts and no sign-in. Your
-          progress is saved only on your own device. We do not run analytics and we operate
-          no servers of our own. The game shows ads from Google AdMob, and offers optional
-          purchases to players aged 16 or over through Google Play. Google handles both under its own
-          privacy policy.
+          progress is saved only on your own device, and we operate no servers of our own. The game
+          shows ads from Google AdMob, offers optional purchases to players aged 16 or over through
+          Google Play, and counts how the game is played with Google Analytics for Firebase &mdash;
+          never for players under 13, and never with your advertising identifier.
         </p>
       </div>
 
@@ -83,7 +83,8 @@
         <li>the year of birth you gave on first launch &mdash; see <a href="#children">Children</a> below.</li>
       </ul>
       <p>
-        This information never leaves your device. We cannot read it, it is not backed up to any
+        This information stays on your device (the game events described under
+        <a href="#analytics">Analytics</a> are separate from it). We cannot read it, it is not backed up to any
         service of ours, and it is not linked to you as a person. Uninstalling the game
         removes it, which also erases your progress. Store purchases are kept by Google Play and
         can be restored.
@@ -140,6 +141,38 @@
         contact the store for them.
       </p>
 
+      <h2 id="analytics">Analytics</h2>
+      <p>
+        To see how the game is played &mdash; where new players get stuck, which upgrades
+        are bought, whether the game is too easy or too hard &mdash; Agro Capitalist uses
+        <a href="https://firebase.google.com/products/analytics" target="_blank" rel="noopener noreferrer">Google Analytics for Firebase</a>.
+        It records game events such as a plot opened, an upgrade bought, a festival held, a
+        tutorial step finished, or whether an optional ad you chose to watch was completed.
+        Firebase adds on its own how long and how often the game is played, any optional
+        item bought through Google Play (which item and its price, never payment details),
+        basic device and app information (device model, operating system version, app
+        version and language), an approximate location at the level of country or region,
+        which Google works out from a masked IP address, and a random identifier that
+        Firebase creates for this installation of the game.
+      </p>
+      <p>
+        It does not record your name, contact details or precise location, nothing you type,
+        and <strong>never your advertising identifier</strong>, which the game switches off
+        in Firebase for every player. We see the results only as totals and trends in
+        Google's reports, not as a record of a person, and we do not combine them with
+        anything else. Google processes this data on our behalf under its
+        <a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener noreferrer">data processing terms</a>
+        and keeps it for no longer than 14 months.
+      </p>
+      <p>
+        Analytics starts switched off and stays off until the age question has been
+        answered. It stays off for anyone under 13, and for anyone who has not answered.
+        For players aged 13 to 15 it runs only outside the European Economic Area and the
+        United Kingdom, and never with advertising signals. Where the law requires consent,
+        it follows the answer you gave on Google's consent form, and reopening that form
+        from Settings changes it too.
+      </p>
+
       <h2>The game engine</h2>
       <p>
         The game is built with Unity. The engine may send Unity anonymous technical
@@ -150,8 +183,8 @@
 
       <h2>What we do not do</h2>
       <ul>
-        <li>We run <strong>no analytics</strong> &mdash; there is no Firebase, no Crashlytics and no Unity Analytics in the game.</li>
-        <li>We operate <strong>no servers</strong>. Only the advertising, purchasing and engine components described above use the internet.</li>
+        <li>We collect <strong>no analytics from children</strong> under 13, and no analytics at all before the age question is answered.</li>
+        <li>We operate <strong>no servers</strong>. Only the advertising, purchasing, analytics and engine components described above use the internet.</li>
         <li>We do <strong>not sell</strong> your personal information, and we do not build profiles of players.</li>
         <li>We <strong>never handle payment details</strong>.</li>
       </ul>
@@ -161,7 +194,8 @@
         Agro Capitalist is intended to be enjoyed by a general audience, children included. We do
         not knowingly collect personal information from anyone, of any age: the game asks for
         no personal details, creates no account, and keeps your progress only on your own
-        device.
+        device. Analytics never runs for a player who says they are under 13 &mdash; see
+        <a href="#analytics">Analytics</a>.
       </p>
       <p>
         The one question the game does ask is on first launch, before anything else:
@@ -196,18 +230,20 @@
 
       <h2>Your rights</h2>
       <p>
-        Because the game stores nothing about you on our side, there is no account for us to
-        export or erase. You remain in control of everything it keeps:
+        The game has no account, and the only data about play that leaves your device is the
+        analytics described above, tied to a random installation identifier rather than to
+        you. You remain in control of all of it:
       </p>
       <ul>
         <li>to erase your progress, uninstall the game or clear its data in your device settings;</li>
         <li>to change your advertising consent, use the Settings screen in the game;</li>
         <li>to change the year of birth you gave on first launch, clear the game's data &mdash; it is deliberately not editable in the game;</li>
-        <li>to reset your advertising identifier, use your device's own privacy settings.</li>
+        <li>to reset your advertising identifier, use your device's own privacy settings;</li>
+        <li>to start afresh as far as analytics is concerned, clear the game's data: Firebase then creates a new identifier, unconnected to the old one. If you want the old analytics data deleted, write to us and we will ask Google to delete it.</li>
       </ul>
       <p>
         Depending on where you live, you may have further rights over data processed by
-        Google as the advertising provider. Those requests are best directed to Google using
+        Google as the advertising and analytics provider. Those requests are best directed to Google using
         the links above, though we will help if you write to us.
       </p>
 
