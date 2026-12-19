@@ -390,7 +390,7 @@ a{ color:inherit; }
 @media (max-width:640px){
   .nav{ padding:12px 16px; }
   .nav-links a{ padding:7px 9px; font-size:.9rem; }
-  .nav-links a:not(.nav-cta){ display:none; }
+  .nav-links > a:not(.nav-cta){ display:none; }
   .wrap{ padding-inline:16px; }
   .hero{ padding-inline:16px; }
   .footer-inner{ justify-content:center; text-align:center; }
@@ -485,3 +485,24 @@ a{ color:inherit; }
 .topbar-game:hover{ border-color:var(--accent); }
 .topbar-game img{ width:28px; height:28px; border-radius:8px; }
 @media (max-width:640px){ .topbar-label{ width:100%; text-align:center; font-size:.8rem; } }
+
+/* ---------- LANGUAGE SWITCH ---------- */
+/* EN / PT as one small segmented pill in the nav. It is never hidden on phones,
+   and the site never switches language on its own: the reader picks. */
+.lang-switch{
+  display:inline-flex; align-items:center;
+  border:1px solid var(--line); border-radius:8px;
+  padding:2px; margin-right:4px;
+}
+.nav-links .lang-switch a{
+  padding:4px 8px; border-radius:6px;
+  font-size:.8rem; font-weight:600; letter-spacing:.04em;
+  line-height:1.4;
+}
+.nav-links .lang-switch a[aria-current="true"]{ color:var(--text); background:var(--surface); }
+@media (max-width:640px){
+  .nav{ gap:12px; }
+  .nav-links{ gap:6px; }
+  .nav-links .lang-switch{ display:inline-flex; margin-right:0; }
+  .nav-links .lang-switch a{ display:inline-block; padding:3px 7px; font-size:.75rem; }
+}
