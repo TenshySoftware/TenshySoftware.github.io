@@ -401,3 +401,87 @@ a{ color:inherit; }
   *,*::before,*::after{ animation:none !important; transition:none !important; }
   .btn:hover,.card:hover{ transform:none; }
 }
+
+/* ---------- GAME LINKS ---------- */
+/* Both titles, one tap from the top of the home page and the games page: the icon
+   opens the game's entry, the badge goes straight to its Play listing. */
+.game-strip{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
+  gap:14px;
+  max-width:820px;
+  margin:clamp(32px,5vw,44px) auto 0;
+}
+.page-head .game-strip{ margin-left:0; }
+.game-tile{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:12px 12px 12px 14px;
+  text-align:left;
+  transition:border-color .2s ease;
+}
+.game-tile:hover{ border-color:var(--accent); }
+.game-tile-head{ display:flex; align-items:center; gap:12px; text-decoration:none; min-width:0; }
+.game-tile-head img{ width:56px; height:56px; border-radius:14px; flex:none; }
+.game-tile-head strong{
+  display:block;
+  font-family:'Rajdhani',sans-serif; font-size:1.2rem; font-weight:700; line-height:1.15;
+}
+.game-tile-head small{ display:block; color:var(--muted); font-size:.85rem; }
+
+/* Google's own badge art carries its clear space as padding inside the image,
+   so it is sized by height and allowed to sit flush. */
+.play-badge{ display:inline-block; flex:none; line-height:0; transition:transform .15s ease; }
+.play-badge:hover{ transform:translateY(-2px); }
+.play-badge img{ height:56px; width:auto; }
+.status-row .play-badge{ margin-left:auto; }
+.status-row .play-badge img{ height:64px; }
+
+/* ---------- SCREENSHOTS ---------- */
+.shots{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  max-width:680px;
+  margin-top:36px;
+}
+.shots img{
+  width:100%; height:auto; aspect-ratio:9/16; object-fit:cover;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:var(--surface);
+}
+@media (max-width:640px){
+  .shots{
+    grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:62%;
+    overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px;
+  }
+  .shots img{ scroll-snap-align:start; }
+}
+
+.footer-legal{ width:100%; margin:0; color:var(--muted); font-size:.78rem; opacity:.8; }
+
+/* ---------- TOP BAR ---------- */
+/* The first thing on every page: both games, one tap from their Play listings. */
+.topbar{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:8px 14px;
+  padding:8px 16px;
+  background:linear-gradient(90deg, rgba(17,144,255,.16), rgba(17,144,255,.06));
+  border-bottom:1px solid var(--line);
+  font-size:.9rem;
+}
+.topbar-label{ color:var(--muted); }
+.topbar-game{
+  display:inline-flex; align-items:center; gap:8px;
+  text-decoration:none; font-weight:600;
+  padding:4px 12px 4px 4px;
+  border:1px solid var(--line); border-radius:999px;
+  background:var(--surface);
+  transition:border-color .18s ease;
+}
+.topbar-game:hover{ border-color:var(--accent); }
+.topbar-game img{ width:28px; height:28px; border-radius:8px; }
+@media (max-width:640px){ .topbar-label{ width:100%; text-align:center; font-size:.8rem; } }
